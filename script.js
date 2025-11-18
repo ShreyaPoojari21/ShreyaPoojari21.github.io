@@ -1,13 +1,13 @@
 // Add some interactive features
 document.addEventListener('DOMContentLoaded', function() {
-    // Smooth scrolling for sidebar links
-    const navLinks = document.querySelectorAll('.sidebar .nav-link');
+    // Smooth scrolling for navbar links
+    const navLinks = document.querySelectorAll('.navbar .nav-link');
     navLinks.forEach(link => {
         link.addEventListener('click', function(e) {
             e.preventDefault();
             const targetId = this.getAttribute('href');
             const targetSection = document.querySelector(targetId);
-            const offsetTop = targetSection.offsetTop - 20; // Account for sidebar
+            const offsetTop = targetSection.offsetTop - 100; // Account for fixed navbar
             window.scrollTo({
                 top: offsetTop,
                 behavior: 'smooth'
