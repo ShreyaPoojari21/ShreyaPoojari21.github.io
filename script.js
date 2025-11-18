@@ -1,13 +1,13 @@
 // Add some interactive features
 document.addEventListener('DOMContentLoaded', function() {
-    // Smooth scrolling for navbar links
-    const navLinks = document.querySelectorAll('.nav-menu a');
+    // Smooth scrolling for sidebar links
+    const navLinks = document.querySelectorAll('.sidebar .nav-link');
     navLinks.forEach(link => {
         link.addEventListener('click', function(e) {
             e.preventDefault();
             const targetId = this.getAttribute('href');
             const targetSection = document.querySelector(targetId);
-            const offsetTop = targetSection.offsetTop - 80; // Account for fixed navbar
+            const offsetTop = targetSection.offsetTop - 20; // Account for sidebar
             window.scrollTo({
                 top: offsetTop,
                 behavior: 'smooth'
@@ -58,17 +58,5 @@ document.addEventListener('DOMContentLoaded', function() {
         section.style.transform = 'translateY(20px)';
         section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
         observer.observe(section);
-    });
-
-    // Navbar scroll effect
-    window.addEventListener('scroll', function() {
-        const navbar = document.querySelector('.navbar');
-        if (window.scrollY > 50) {
-            navbar.style.background = 'rgba(255, 255, 255, 0.98)';
-            navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.15)';
-        } else {
-            navbar.style.background = 'rgba(255, 255, 255, 0.95)';
-            navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
-        }
     });
 });
